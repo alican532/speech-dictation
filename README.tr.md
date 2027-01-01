@@ -9,17 +9,17 @@ Sizi üç servis dinleyebilir:
 | Servis | Nasıl dinler |
 |---|---|
 | **Groq** (varsayılan) | Whisper Large v3 ya da Large v3 Turbo, siz durunca |
-| **ElevenLabs** | Scribe v2 siz durunca, ya da Scribe v2 Realtime siz konuşurken |
-| **Gemini** | Gemini 3.5 Transcribe Live, siz konuşurken |
+| **ElevenLabs** | Scribe v3 ya da v2 siz durunca; Scribe v3 Live ya da v2 Realtime siz konuşurken |
+| **Gemini** | Gemini Transcribe Live 1 siz konuşurken, ya da Gemini Transcribe 1 siz durunca |
 
 Metnin sonra ne olacağını, hangi servis dinlemiş olursa olsun siz seçersiniz:
 
 | Adım | Motorlar |
 |---|---|
-| **Düzeltme** (yanlış duyulan kelimeler) | Kapalı, ElevenLabs düzenleme, Groq GPT-OSS 120B / 20B, Gemini Flash-Lite / Flash |
-| **Çeviri** (listedeki her dile) | ElevenLabs düzenleme, Groq GPT-OSS 120B / 20B, Gemini Flash-Lite / Flash, Google Translate, Gemini Live |
+| **Düzeltme** (yanlış duyulan kelimeler) | Kapalı, ElevenLabs düzenleme, Groq GPT-OSS 120B / 20B / Qwen 3.8 27B, Gemini Flash-Lite / Flash / Helium |
+| **Çeviri** (listedeki her dile) | ElevenLabs düzenleme, Groq GPT-OSS 120B / 20B / Qwen 3.8 27B, Gemini Flash-Lite / Flash / Helium, Google Translate, Gemini Live |
 
-ElevenLabs düzenleme yalnızca ElevenLabs metinlerinde, Gemini Live çevirisi yalnızca Gemini servisiyle çalışır. Servisin ve seçtiğiniz her motorun anahtarı gerekir; Ayarlar yalnızca bu anahtar alanlarını gösterir.
+ElevenLabs düzenleme yalnızca Scribe v3 ve v2 ile, Gemini Live çevirisi yalnızca Gemini Live servisiyle çalışır. Servisin ve seçtiğiniz her motorun anahtarı gerekir; Ayarlar yalnızca bu anahtar alanlarını gösterir.
 
 ## Özellikler
 
@@ -28,13 +28,13 @@ ElevenLabs düzenleme yalnızca ElevenLabs metinlerinde, Gemini Live çevirisi y
   - **Mikrofonun köşesindeki dil rozeti** (örneğin `EN`): o dile çeviriyi başlatır ya da durdurur. Çeviri sırasında maviye döner.
   - **Kilit:** siz durdurana kadar duraklamalarda da dinlemeye devam eder.
   - **✕:** çubuğu gizler (süren bir kayıt varsa iptal eder). Bir sonraki dikte onu geri getirir.
-- **Canlı önizleme (Scribe v2 Realtime, Gemini Live).** Siz konuşurken o ana kadar duyulan kelimeler kayıt noktasının yanındaki küçük bir balonda görünür. Metin yine siz durunca, düzeltme ya da çeviriden sonra yapıştırılır.
+- **Canlı önizleme (Scribe v3 Live, Scribe v2 Realtime, Gemini Live).** Siz konuşurken o ana kadar duyulan kelimeler kayıt noktasının yanındaki küçük bir balonda görünür. Metin yine siz durunca, düzeltme ya da çeviriden sonra yapıştırılır.
 - **Otomatik durdurma.** Birkaç saniye sessiz kalınca kayıt biter ve metin yapıştırılır; son saniyeleri bir halka geri sayar. Hiç konuşulmazsa kayıt atılır ve hiçbir şey gönderilmez.
 - **Sesler.** Windows'ta, Windows sesle yazmanın başlama, bitiş ve iptal sesleri; macOS ve Linux'ta uygulamanın `assets/sounds` içindeki kendi sesleri.
-- **Duraklama kesme (Groq, ElevenLabs Scribe v2).** Cümlelerin önündeki, arkasındaki ve aralarındaki sessizlik gönderilmeden kesilir. Bu hem hızlandırır, hem ucuzlatır, hem de modelin sessizlikte metin uydurmasını önler; "Altyazı M.K." gibi bilinen hayalet cümleler de atılır.
+- **Duraklama kesme (Groq, ElevenLabs Scribe v3 ve v2, Gemini Transcribe 1).** Cümlelerin önündeki, arkasındaki ve aralarındaki sessizlik gönderilmeden kesilir. Bu hem hızlandırır, hem ucuzlatır, hem de modelin sessizlikte metin uydurmasını önler; "Altyazı M.K." gibi bilinen hayalet cümleler de atılır.
 - **Dolgu kelimeleri (ElevenLabs).** "ıı", "şey" ve yarım kalan başlangıçlar çıkarılır.
 - **Akıllı düzeltme.** Seçilen motor, servisin yanlış duyduğu kelimeleri cümlenin bütününe bakarak düzeltir ve gerisine dokunmaz. Cevabı yeniden yazılmış gibi görünürse ya da istek başarısız olursa metin duyulduğu gibi yapıştırılır.
-- **Sözlük.** Sık kullandığınız isimler ve terimler, örneğin `Claude`. Whisper'a yazım ipucu olarak, ElevenLabs'e kulak vereceği anahtar terimler olarak, düzeltme ve çeviri motorlarına da gider. Anahtar terimler ElevenLabs'de ek ücretlidir; Ayarlar'dan kapatırsanız düzeltme motoru kelimeleri yine alır.
+- **Sözlük.** Sık kullandığınız isimler ve terimler, örneğin `Claude`. Whisper'a yazım ipucu olarak, ElevenLabs'e kulak vereceği anahtar terimler olarak, Gemini Transcribe 1'e özel sözlük olarak, düzeltme ve çeviri motorlarına da gider. Anahtar terimler ElevenLabs'de ek ücretlidir; Ayarlar'dan kapatırsanız düzeltme motoru kelimeleri yine alır.
 - **Kullanım sayfası.** Tepsi menüsünden ya da Ayarlar'daki Kullanım butonundan açılır. Bugün, son 7 gün, bu ay, son 30 gün ya da tüm zamanlar için her modelde kaç istek yapıldığını, ne kadar ses, token ya da karakter kullanıldığını ve bunun liste fiyatıyla ne tuttuğunu gösterir. Özette bir harcama grafiği, model başına ortalama bekleme ve duraklama kesmenin kazandırdığı tutar da vardır. Detay sekmesi her isteği saniyesine kadar, tek tek ya da dikteye göre gruplanmış olarak listeler; her satırda durum (tamam, ses duyulmadı, iptal, hata), bekleme ve maliyetin nasıl hesaplandığı görünür. Model ve duruma göre süzülebilir, CSV olarak dışa aktarılabilir. Ayarlar'daki aylık bütçe, ayın tahmini aşılınca tepside bir bildirim gösterir. Uygulama ücretsiz katman ve ücretsiz kotaların hâlâ geçerli olup olmadığını göremediği için bunlar düşülmez; rakamlar tahmindir, kesin tutar her sağlayıcının kendi sayfasındadır. Yalnızca miktarlar saklanır, metin asla saklanmaz; dosya `config.json` ile aynı klasördeki `usage.jsonl` dosyasıdır. Fiyatlar `speech_dictation/usage.py` içindeki tek bir tabloda durur.
 - **İki arayüz dili:** İngilizce ve Türkçe. Siz seçene kadar sistem dilini kullanır.
 - **Oturum açılınca başlat**, Ayarlar'da bir seçenek (Windows'ta Run kaydı, macOS'ta LaunchAgent, Linux'ta autostart dosyası).
@@ -94,7 +94,7 @@ Yalnızca seçili servisin ve motorların kullandıkları görünür.
 
 | Bölüm | Ayarlar |
 |---|---|
-| Servis | Groq Whisper Large v3 / Large v3 Turbo, ElevenLabs Scribe v2 / Scribe v2 Realtime, Gemini Live |
+| Servis | Groq Whisper Large v3 / Large v3 Turbo, ElevenLabs Scribe v3 / v3 Live / v2 / v2 Realtime, Gemini Live / Transcribe 1 |
 | API anahtarları | Groq, ElevenLabs, Gemini, Google: kullanılanlar |
 | Konuşma | Konuştuğunuz dil, sözlük, duraklama kesme, dolgu kelimeleri, ElevenLabs anahtar terimleri |
 | Metin | Düzeltme motoru, çeviri motoru, çeviri dili |
@@ -112,9 +112,9 @@ Ayarların saklandığı yer:
 
 ## Maliyet ve gizlilik
 
-- **Groq:** Whisper Large v3 ses saati başına yaklaşık $0,111, Turbo yaklaşık $0,04; her istek en az 10 saniye üzerinden ücretlendirilir. GPT-OSS metin istekleri bir sentin çok küçük bir kısmı tutar. Kullanım sınırlı ücretsiz katman vardır.
-- **ElevenLabs:** Scribe v2 ses saati başına yaklaşık $0,22, Scribe v2 Realtime yaklaşık $0,39. Sözlükteki anahtar terimler yaklaşık %20 (kapatılabilir), ElevenLabs düzenleme %30 ekler (en az 10 saniye üzerinden). Ücretsiz planda ayda birkaç saat vardır.
-- **Gemini:** Ücretsiz katmanda ücret yoktur; bu katmanda Google içeriği ürünlerini geliştirmek için kullanabilir. Ücretli katmanda dikte dakikası yaklaşık $0,009, çeviri dakikası yaklaşık $0,037'dir. Gemini Flash-Lite ve Flash metin istekleri bir sentin çok küçük bir kısmı tutar.
+- **Groq:** Whisper Large v3 ses saati başına yaklaşık $0,111, Turbo yaklaşık $0,04; her istek en az 10 saniye üzerinden ücretlendirilir. Metin istekleri bir sentin çok küçük bir kısmı tutar. Kullanım sınırlı ücretsiz katman vardır.
+- **ElevenLabs:** Scribe v3 ve v2 ses saati başına yaklaşık $0,20, Scribe v3 Live ve v2 Realtime yaklaşık $0,22. Sözlükteki anahtar terimler saatte $0,05 (kapatılabilir), ElevenLabs düzenleme yaklaşık $0,07 ekler (en az 10 saniye üzerinden). Ücretsiz planda ayda birkaç saat vardır.
+- **Gemini:** Ücretsiz katmanda ücret yoktur; bu katmanda Google içeriği ürünlerini geliştirmek için kullanabilir. Ücretli katmanda dikte dakikası Gemini Live ile yaklaşık $0,006, Transcribe 1 ile $0,003, canlı çeviri dakikası yaklaşık $0,037'dir. Gemini metin istekleri bir sentin çok küçük bir kısmı tutar.
 - **Google Translate:** Milyon karakter başına $20; her ay ilk 500.000 karakter ücretsiz.
 
 Güncel rakamlar için sağlayıcıların fiyat sayfalarına bakın; kullanım sayfası kendi kullanımınızı bu fiyatlarla toplar. Ses yalnızca seçtiğiniz servise, metin yalnızca seçtiğiniz motorlara gider; uygulamanın kendine ait bir sunucusu yoktur.

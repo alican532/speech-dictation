@@ -64,15 +64,15 @@ TR = {
     "Scribe writes down what you say once you stop. Vocabulary words are listened for and spelled the way you write them.":
         "Scribe siz durunca söylediklerinizi yazıya döker. Sözlükteki kelimelere özellikle kulak verir "
         "ve onları sizin yazdığınız gibi yazar.",
-    "Scribe writes down what you say while you speak, so the text is ready soon after you stop. Vocabulary words are listened for. ElevenLabs edit needs Scribe v2.":
+    "Scribe writes down what you say while you speak, so the text is ready soon after you stop. Vocabulary words are listened for. ElevenLabs edit needs Scribe v3 or v2.":
         "Scribe siz konuşurken yazıya döker, bu yüzden metin siz durur durmaz hazır olur. "
-        "Sözlükteki kelimelere özellikle kulak verir. ElevenLabs düzenleme için Scribe v2 gerekir.",
+        "Sözlükteki kelimelere özellikle kulak verir. ElevenLabs düzenleme için Scribe v3 ya da v2 gerekir.",
     "Correction fixes words the speech service misheard. Translation runs when "
     "you use the Translate shortcut or the badge on the button. ElevenLabs edit "
-    "adds 30% to the ElevenLabs price; Google Translate only translates.":
+    "adds about a third to the ElevenLabs price; Google Translate only translates.":
         "Düzeltme, konuşma servisinin yanlış duyduğu kelimeleri düzeltir. Çeviri, çeviri "
         "kısayolunu ya da butondaki rozeti kullandığınızda çalışır. ElevenLabs düzenleme "
-        "ElevenLabs ücretine %30 ekler; Google Translate yalnızca çeviri yapar.",
+        "ElevenLabs ücretine yaklaşık üçte bir ekler; Google Translate yalnızca çeviri yapar.",
     "API keys": "API anahtarları",
     "ElevenLabs key": "ElevenLabs anahtarı",
     "Google key": "Google anahtarı",
@@ -86,12 +86,14 @@ TR = {
     "Separate with commas, for example: Claude, Alican, Google Ads":
         "Virgülle ayırın, örneğin: Claude, Alican, Google Ads",
     "Send vocabulary to Scribe as key terms (extra cost)": "Sözlüğü Scribe'a anahtar terim olarak gönder (ek ücretli)",
-    "Scribe listens for these words. ElevenLabs adds $0.05 an hour for Scribe v2 and $0.08 for Realtime. Correction gets the words either way.":
-        "Scribe bu kelimeleri özellikle dinler. ElevenLabs, Scribe v2 için saatte $0,05, Realtime için $0,08 ekler. Düzeltme kelimeleri her durumda alır.",
+    "Scribe listens for these words. ElevenLabs adds $0.05 an hour. Correction gets the words either way.":
+        "Scribe bu kelimeleri özellikle dinler. ElevenLabs saatte $0,05 ekler. Düzeltme kelimeleri her durumda alır.",
     "ElevenLabs edit": "ElevenLabs düzenleme",
     "same request": "aynı istekte",
     "fast": "hızlı",
     "live": "canlı",
+    "Gemini writes down what you say once you stop. Vocabulary words are listened for.":
+        "Gemini siz durunca söylediklerinizi yazıya döker. Sözlükteki kelimelere özellikle kulak verir.",
     "Gemini Live writes down what you say as you speak, and translates it live.":
         "Gemini Live siz konuşurken söylediklerinizi yazıya döker ve canlı olarak çevirir.",
 

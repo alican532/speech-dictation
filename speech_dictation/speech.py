@@ -12,8 +12,8 @@ from . import messages
 from . import usage
 
 HOST = "generativelanguage.googleapis.com"
-TRANSCRIBE_MODEL = "gemini-3.5-transcribe-live"
-TRANSLATE_MODEL = "gemini-3.5-live-translate-preview"
+TRANSCRIBE_MODEL = "gemini-transcribe-live-1"
+TRANSLATE_MODEL = "gemini-4-live-translate"
 PATH = (
     "/ws/google.ai.generativelanguage.v1beta.GenerativeService."
     "BidiGenerateContent"

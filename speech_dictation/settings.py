@@ -37,18 +37,27 @@ LANGUAGES = (
 SERVICES = (
     ("Groq Whisper Large v3", "groq"),
     ("Groq Whisper Large v3 Turbo", "groq-turbo"),
+    ("ElevenLabs Scribe v3", "elevenlabs-v3"),
+    ("ElevenLabs Scribe v3 Live", "elevenlabs-v3-live"),
     ("ElevenLabs Scribe v2", "elevenlabs"),
     ("ElevenLabs Scribe v2 Realtime", "elevenlabs-live"),
     ("Gemini Live", "gemini"),
+    ("Gemini Transcribe 1", "gemini-batch"),
 )
+
+# These stream while you speak, so there are no pauses to cut.
+LIVE_SERVICES = ("elevenlabs-v3-live", "elevenlabs-live", "gemini")
 
 SERVICE_NOTES = {
     "groq": "Whisper writes down what you say once you stop. Vocabulary words are spelled the way you write them.",
     "groq-turbo": "Whisper writes down what you say once you stop. Vocabulary words are spelled the way you write them.",
     "elevenlabs": "Scribe writes down what you say once you stop. Vocabulary words are listened for and spelled the way you write them.",
-    "elevenlabs-live": "Scribe writes down what you say while you speak, so the text is ready soon after you stop. Vocabulary words are listened for. ElevenLabs edit needs Scribe v2.",
+    "elevenlabs-live": "Scribe writes down what you say while you speak, so the text is ready soon after you stop. Vocabulary words are listened for. ElevenLabs edit needs Scribe v3 or v2.",
     "gemini": "Gemini Live writes down what you say as you speak, and translates it live.",
+    "gemini-batch": "Gemini writes down what you say once you stop. Vocabulary words are listened for.",
 }
+SERVICE_NOTES["elevenlabs-v3"] = SERVICE_NOTES["elevenlabs"]
+SERVICE_NOTES["elevenlabs-v3-live"] = SERVICE_NOTES["elevenlabs-live"]
 
 # engine -> (label, note)
 ENGINE_LABELS = {
@@ -56,8 +65,10 @@ ENGINE_LABELS = {
     "elevenlabs": ("ElevenLabs edit", "same request"),
     "groq-120b": ("Groq GPT-OSS 120B", "recommended"),
     "groq-20b": ("Groq GPT-OSS 20B", "fastest"),
+    "groq-qwen": ("Groq Qwen 3.8 27B", ""),
     "gemini-lite": ("Gemini Flash-Lite", "fast"),
     "gemini-flash": ("Gemini Flash", ""),
+    "gemini-helium": ("Gemini Helium", ""),
     "google": ("Google Translate", ""),
     "gemini-live": ("Gemini Live", "live"),
 }
@@ -296,8 +307,8 @@ class Settings(QDialog):
         self.trim = QCheckBox(tr("Cut pauses before sending"))
         self.no_verbatim = QCheckBox(tr("Leave out filler words (um, uh)"))
         self.keyterms = QCheckBox(tr("Send vocabulary to Scribe as key terms (extra cost)"))
-        self.keyterms.setToolTip(tr("Scribe listens for these words. ElevenLabs adds $0.05 an hour for Scribe v2 "
-                                    "and $0.08 for Realtime. Correction gets the words either way."))
+        self.keyterms.setToolTip(tr("Scribe listens for these words. ElevenLabs adds $0.05 an hour. "
+                                    "Correction gets the words either way."))
         self.sounds = QCheckBox(tr("Play a sound when listening starts and stops"))
         self.startup = QCheckBox(tr("Start with Windows") if sys.platform == "win32" else tr("Start at login"))
         self.shortcut = ShortcutField()
@@ -336,7 +347,7 @@ class Settings(QDialog):
             (tr("Translate to"), self.language),
         ], tr("Correction fixes words the speech service misheard. Translation runs when "
               "you use the Translate shortcut or the badge on the button. ElevenLabs edit "
-              "adds 30% to the ElevenLabs price; Google Translate only translates."))
+              "adds about a third to the ElevenLabs price; Google Translate only translates."))
         general = [
             (tr("App language"), self.app_language),
             (tr("Record"), self.shortcut),
@@ -422,7 +433,7 @@ class Settings(QDialog):
         form = self._speech.form
         form.setRowVisible(self.spoken, not live or corrector != "off")
         form.setRowVisible(self._vocabulary_row, not live or prompts)
-        form.setRowVisible(self.trim, service in ("groq", "groq-turbo", "elevenlabs"))
+        form.setRowVisible(self.trim, service not in LIVE_SERVICES)
         form.setRowVisible(self.no_verbatim, own == "elevenlabs")
         form.setRowVisible(self.keyterms, own == "elevenlabs")
         self._speech.note.setText(tr(SERVICE_NOTES[service]))

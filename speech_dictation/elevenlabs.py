@@ -1,5 +1,5 @@
-"""ElevenLabs Scribe: Scribe v2 after the recording ends, or Scribe v2
-Realtime while you speak."""
+"""ElevenLabs Scribe: Scribe v3 or v2 after the recording ends, or Scribe v3
+Live or v2 Realtime while you speak."""
 
 import base64
 import json
@@ -19,8 +19,15 @@ from .batch import BatchSession
 HOST = "api.elevenlabs.io"
 URL = "https://%s/v1/speech-to-text" % HOST
 LIVE_PATH = "/v1/speech-to-text/realtime"
-BATCH_MODEL = "scribe_v2"
-LIVE_MODEL = "scribe_v2_realtime"
+# service -> model
+BATCH_MODELS = {
+    "elevenlabs-v3": "scribe_v3",
+    "elevenlabs": "scribe_v2",
+}
+LIVE_MODELS = {
+    "elevenlabs-v3-live": "scribe_v3_live",
+    "elevenlabs-live": "scribe_v2_realtime",
+}
 RATE = 16000
 WIDTH = 2
 CHUNK = RATE * WIDTH // 4  # 250 ms
@@ -53,7 +60,7 @@ def keyterms(vocabulary, limits):
 
 
 class ElevenLabsSession(BatchSession):
-    """Sends the recording to Scribe v2 once it ends.
+    """Sends the recording to Scribe once it ends.
 
     edit is None, or ("correct" | "translate", instruction): ElevenLabs then
     runs the instruction on the transcript in the same request.
@@ -61,8 +68,9 @@ class ElevenLabsSession(BatchSession):
 
     missing_key = messages.ELEVENLABS_KEY_MISSING
 
-    def __init__(self, api_key, language="", trim=True, vocabulary="", no_verbatim=True, edit=None):
+    def __init__(self, api_key, service, language="", trim=True, vocabulary="", no_verbatim=True, edit=None):
         super().__init__(api_key, trim)
+        self._model = BATCH_MODELS[service]
         self._language = (language or "").strip()
         self._terms = keyterms(vocabulary, BATCH_TERMS)
         self._no_verbatim = no_verbatim
@@ -70,7 +78,7 @@ class ElevenLabsSession(BatchSession):
 
     def transcribe(self, pcm):
         fields = [
-            ("model_id", BATCH_MODEL),
+            ("model_id", self._model),
             ("file_format", "pcm_s16le_16"),
             ("tag_audio_events", "false"),
             ("no_verbatim", "true" if self._no_verbatim else "false"),
@@ -87,17 +95,18 @@ class ElevenLabsSession(BatchSession):
         try:
             data = net.post("elevenlabs", URL, body, content_type, {"xi-api-key": self._key}, timeout=60)
         except RuntimeError:
-            self._log(BATCH_MODEL, pcm, started, **extra)
+            self._log(self._model, pcm, started, **extra)
             raise
         text = (data.get("text") or "").strip()
-        self._log(BATCH_MODEL, pcm, started, text, **extra)
+        self._log(self._model, pcm, started, text, **extra)
         return _edited(self._edit, text, _edit_text(data.get("edited_transcript")))
 
 
 class ElevenLabsLive:
-    """Streams the microphone to Scribe v2 Realtime while you speak."""
+    """Streams the microphone to Scribe while you speak."""
 
-    def __init__(self, api_key, language="", vocabulary="", no_verbatim=True):
+    def __init__(self, api_key, service, language="", vocabulary="", no_verbatim=True):
+        self._model = LIVE_MODELS[service]
         self._key = (api_key or "").strip()
         self._language = (language or "").strip()
         self._terms = keyterms(vocabulary, LIVE_TERMS)
@@ -153,7 +162,7 @@ class ElevenLabsLive:
 
     def _query(self):
         query = {
-            "model_id": LIVE_MODEL,
+            "model_id": self._model,
             "audio_format": "pcm_16000",
             "commit_strategy": "manual",
             "no_verbatim": "true" if self._no_verbatim else "false",
@@ -213,7 +222,7 @@ class ElevenLabsLive:
             self._close()
             # Streamed audio is billed whatever became of the take.
             if self._sent:
-                usage.record("speech", LIVE_MODEL, seconds=self._sent / (RATE * WIDTH),
+                usage.record("speech", self._model, seconds=self._sent / (RATE * WIDTH),
                              keyterms=bool(self._terms), status=usage_status(self),
                              wait=time.monotonic() - self._stopped_at if self._stopped_at else 0,
                              take=self.take)

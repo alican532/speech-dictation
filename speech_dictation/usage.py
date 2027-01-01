@@ -15,7 +15,7 @@ import uuid
 
 from . import paths
 
-PRICES_DATE = "2026-10-12"
+PRICES_DATE = "2027-01-01"
 # model -> what it costs, in US dollars:
 #   hour / minute   per hour or minute of audio
 #   minimum         seconds each request is billed for at least
@@ -29,17 +29,29 @@ PRICES = {
     "whisper-large-v3": {"name": "Groq Whisper Large v3", "hour": 0.111, "minimum": 10},
     "whisper-large-v3-turbo": {"name": "Groq Whisper Large v3 Turbo", "hour": 0.04, "minimum": 10},
     "scribe_v2": {"name": "ElevenLabs Scribe v2", "hour": 0.22,
-                  "keyterms_hour": 0.05, "edit_hour": 0.07, "edit_minimum": 10},
+                  "keyterms_hour": 0.05, "edit_hour": 0.07, "edit_minimum": 10,
+                  "changes": [("2027-01-01", {"hour": 0.20, "edit_hour": 0.066})]},
+    "scribe_v3": {"name": "ElevenLabs Scribe v3", "hour": 0.20,
+                  "keyterms_hour": 0.05, "edit_hour": 0.066, "edit_minimum": 10},
     "scribe_v2_realtime": {"name": "ElevenLabs Scribe v2 Realtime", "hour": 0.39,
-                           "keyterms_hour": 0.08},
-    "gemini-3.5-transcribe-live": {"name": "Gemini Live", "minute": 0.009},
-    "gemini-3.5-live-translate-preview": {"name": "Gemini Live Translate",
+                           "keyterms_hour": 0.08,
+                           "changes": [("2027-01-01", {"hour": 0.22, "keyterms_hour": 0.05})]},
+    "scribe_v3_live": {"name": "ElevenLabs Scribe v3 Live", "hour": 0.22, "keyterms_hour": 0.05},
+    "gemini-3.5-transcribe-live": {"name": "Gemini 3.5 Transcribe Live", "minute": 0.009},
+    "gemini-transcribe-live-1": {"name": "Gemini Live", "minute": 0.0064},
+    "gemini-transcribe-1": {"name": "Gemini Transcribe 1", "minute": 0.0032},
+    "gemini-3.5-live-translate-preview": {"name": "Gemini 3.5 Live Translate",
                                           "minute": 0.0368},
-    "openai/gpt-oss-120b": {"name": "Groq GPT-OSS 120B", "input": 0.15, "output": 0.60},
-    "openai/gpt-oss-20b": {"name": "Groq GPT-OSS 20B", "input": 0.075, "output": 0.30},
+    "gemini-4-live-translate": {"name": "Gemini Live Translate", "minute": 0.0368},
+    "openai/gpt-oss-120b": {"name": "Groq GPT-OSS 120B", "input": 0.15, "output": 0.60,
+                            "changes": [("2027-01-01", {"input": 0.33, "output": 0.71})]},
+    "openai/gpt-oss-20b": {"name": "Groq GPT-OSS 20B", "input": 0.075, "output": 0.30,
+                           "changes": [("2027-01-01", {"input": 0.17, "output": 0.36})]},
+    "qwen/qwen3.8-27b": {"name": "Groq Qwen 3.8 27B", "input": 0.80, "output": 4.00},
     "gemini-3.5-flash-lite": {"name": "Gemini 3.5 Flash-Lite", "input": 0.30, "output": 2.50},
     "gemini-3.8-flash": {"name": "Gemini 3.8 Flash", "input": 0.75, "output": 3.75,
                          "changes": [("2027-01-01", {"input": 1.50, "output": 7.50})]},
+    "gemini-helium": {"name": "Gemini Helium", "input": 1.50, "output": 7.50},
     "google-translate": {"name": "Google Translate", "chars": 20.0},
 }
 KINDS = ("speech", "correct", "translate")

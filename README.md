@@ -9,17 +9,17 @@ Three services listen to you:
 | Service | How it listens |
 |---|---|
 | **Groq** (default) | Whisper Large v3 or Large v3 Turbo, after you stop |
-| **ElevenLabs** | Scribe v2 after you stop, or Scribe v2 Realtime while you speak |
-| **Gemini** | Gemini 3.5 Transcribe Live, while you speak |
+| **ElevenLabs** | Scribe v3 or v2 after you stop, or Scribe v3 Live or v2 Realtime while you speak |
+| **Gemini** | Gemini Transcribe Live 1 while you speak, or Gemini Transcribe 1 after you stop |
 
 What happens to the text next is your choice, whatever service listened:
 
 | Step | Engines |
 |---|---|
-| **Correction** (fixes misheard words) | Off, ElevenLabs edit, Groq GPT-OSS 120B / 20B, Gemini Flash-Lite / Flash |
-| **Translation** (into any listed language) | ElevenLabs edit, Groq GPT-OSS 120B / 20B, Gemini Flash-Lite / Flash, Google Translate, Gemini Live |
+| **Correction** (fixes misheard words) | Off, ElevenLabs edit, Groq GPT-OSS 120B / 20B / Qwen 3.8 27B, Gemini Flash-Lite / Flash / Helium |
+| **Translation** (into any listed language) | ElevenLabs edit, Groq GPT-OSS 120B / 20B / Qwen 3.8 27B, Gemini Flash-Lite / Flash / Helium, Google Translate, Gemini Live |
 
-ElevenLabs edit works only on ElevenLabs transcripts and Gemini Live translation only with the Gemini service. You need a key for the service and for each engine you pick; Settings shows only those key fields.
+ElevenLabs edit works only with Scribe v3 and v2, and Gemini Live translation only with the Gemini Live service. You need a key for the service and for each engine you pick; Settings shows only those key fields.
 
 ## Features
 
@@ -28,13 +28,13 @@ ElevenLabs edit works only on ElevenLabs transcripts and Gemini Live translation
   - **Language badge** on the microphone's corner (for example `EN`): start or stop translation into that language. It turns blue while translating.
   - **Lock:** keep listening through pauses until you stop it.
   - **✕:** hide the bar (and cancel a running recording). The next dictation brings it back.
-- **Live preview (Scribe v2 Realtime, Gemini Live).** The words heard so far show in a small bubble by the recording dot while you speak. The text is still pasted once you stop, after correction or translation.
+- **Live preview (Scribe v3 Live, Scribe v2 Realtime, Gemini Live).** The words heard so far show in a small bubble by the recording dot while you speak. The text is still pasted once you stop, after correction or translation.
 - **Auto-stop.** After a few seconds of silence the recording ends and the text is pasted; a ring counts down the last seconds. If nothing is said at all, the recording is dropped and nothing is sent.
 - **Sounds.** On Windows, the same start, stop and cancel chimes as Windows voice typing; on macOS and Linux, the app's own chimes in `assets/sounds`.
-- **Pause trimming (Groq, ElevenLabs Scribe v2).** Silence before, after and between phrases is cut before upload. This is faster, costs less and keeps the model from inventing text on silence; stock phantom lines such as "Altyazı M.K." are dropped too.
+- **Pause trimming (Groq, ElevenLabs Scribe v3 and v2, Gemini Transcribe 1).** Silence before, after and between phrases is cut before upload. This is faster, costs less and keeps the model from inventing text on silence; stock phantom lines such as "Altyazı M.K." are dropped too.
 - **Filler words (ElevenLabs).** "um", "uh" and false starts are left out.
 - **Smart correction.** The chosen engine fixes words the service misheard, judging by the whole sentence, and leaves everything else alone. If its reply looks like a rewrite, or the request fails, the text is pasted as it was heard.
-- **Vocabulary.** Names and terms you use often, such as `Claude`. They go to Whisper as a spelling hint, to ElevenLabs as key terms it listens for, and to the correction and translation engines. Key terms cost extra on ElevenLabs; turn them off in Settings and the correction engine still gets the words.
+- **Vocabulary.** Names and terms you use often, such as `Claude`. They go to Whisper as a spelling hint, to ElevenLabs as key terms it listens for, to Gemini Transcribe 1 as custom vocabulary, and to the correction and translation engines. Key terms cost extra on ElevenLabs; turn them off in Settings and the correction engine still gets the words.
 - **Usage page.** Opens from the tray menu or the Usage button in Settings. It shows, per model, how many requests were made, how much audio, tokens or characters they used and what that costs at list price, for today, the last 7 days, this month, the last 30 days or all time. The summary adds a spending chart, the average wait per model and how much cutting pauses saved. Details lists every request to the second, either one by one or grouped by dictation, with its status (done, nothing heard, cancelled, failed), the wait, and how its cost was worked out; it filters by model and status and exports to CSV. A monthly budget in Settings shows a tray message once the month's estimate passes it. Free tiers and free allowances are not taken off, since the app cannot see whether they still apply, so the figures are estimates; the exact bill is on each provider's page. Only amounts are kept, never the text, in `usage.jsonl` next to `config.json`. The prices live in one table in `speech_dictation/usage.py`.
 - **Two interface languages:** English and Turkish. The app follows the system language until you pick one.
 - **Start at sign-in**, an option in Settings (a Run entry on Windows, a LaunchAgent on macOS, an autostart entry on Linux).
@@ -94,7 +94,7 @@ Only what the chosen service and engines use shows.
 
 | Section | Settings |
 |---|---|
-| Service | Groq Whisper Large v3 / Large v3 Turbo, ElevenLabs Scribe v2 / Scribe v2 Realtime, Gemini Live |
+| Service | Groq Whisper Large v3 / Large v3 Turbo, ElevenLabs Scribe v3 / v3 Live / v2 / v2 Realtime, Gemini Live / Transcribe 1 |
 | API keys | Groq, ElevenLabs, Gemini, Google: the ones in use |
 | Speech | The language you speak, vocabulary, pause trimming, filler words, ElevenLabs key terms |
 | Text | Correction engine, translation engine, translation language |
@@ -112,9 +112,9 @@ On first start a config left by the original GeminiSpeechAPI app is copied over 
 
 ## Costs and privacy
 
-- **Groq:** Whisper Large v3 is about $0.111 per audio hour and Turbo about $0.04; each request is billed for at least 10 seconds. GPT-OSS text calls cost a fraction of a cent. There is a rate-limited free tier.
-- **ElevenLabs:** Scribe v2 is about $0.22 and Scribe v2 Realtime about $0.39 per audio hour. Vocabulary key terms add about 20% (you can turn them off), ElevenLabs edit adds 30% (billed for at least 10 seconds). The free plan includes a few hours a month.
-- **Gemini:** free of charge on the free tier, where Google may use the content to improve its products. On the paid tier, dictation is about $0.009 and translation about $0.037 per minute. Gemini Flash-Lite and Flash text calls cost a fraction of a cent.
+- **Groq:** Whisper Large v3 is about $0.111 per audio hour and Turbo about $0.04; each request is billed for at least 10 seconds. Text calls cost a fraction of a cent. There is a rate-limited free tier.
+- **ElevenLabs:** Scribe v3 and v2 are about $0.20, Scribe v3 Live and v2 Realtime about $0.22 per audio hour. Vocabulary key terms add $0.05 an hour (you can turn them off), ElevenLabs edit adds about $0.07 (billed for at least 10 seconds). The free plan includes a few hours a month.
+- **Gemini:** free of charge on the free tier, where Google may use the content to improve its products. On the paid tier, dictation is about $0.006 with Gemini Live and $0.003 with Transcribe 1, and live translation about $0.037 per minute. Gemini text calls cost a fraction of a cent.
 - **Google Translate:** $20 per million characters, the first 500,000 characters a month free.
 
 Check the providers' pricing pages for current figures; the usage page adds up your own use at these prices. Audio goes only to the service you pick, and the text only to the engines you pick; the app has no server of its own.

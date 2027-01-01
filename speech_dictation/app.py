@@ -8,6 +8,7 @@ from PyQt6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from . import desktop
 from . import elevenlabs
+from . import gemini
 from . import groq
 from . import hotkey
 from . import i18n
@@ -22,7 +23,7 @@ from . import textproc
 from . import usage
 from .audio import Recorder, level
 from .i18n import tr
-from .settings import LANGUAGES, Settings
+from .settings import LANGUAGES, SERVICES, Settings
 from .usage_view import UsageWindow
 from .vad import Silence
 from .widget import FloatingButton
@@ -589,12 +590,16 @@ class GeminiSpeech(QObject):
             session.open()
         elif service == "gemini":
             session = self._take_live()
-        elif service == "elevenlabs":
-            session = elevenlabs.ElevenLabsSession(
-                self.elevenlabs_key, self.spoken, self.trim, terms, self.no_verbatim, edit)
+        elif service == "gemini-batch":
+            session = gemini.GeminiSession(self.api_key, self.spoken, self.trim, words)
             session.open()
-        elif service == "elevenlabs-live":
-            session = elevenlabs.ElevenLabsLive(self.elevenlabs_key, self.spoken, terms, self.no_verbatim)
+        elif service in elevenlabs.BATCH_MODELS:
+            session = elevenlabs.ElevenLabsSession(
+                self.elevenlabs_key, service, self.spoken, self.trim, terms, self.no_verbatim, edit)
+            session.open()
+        elif service in elevenlabs.LIVE_MODELS:
+            session = elevenlabs.ElevenLabsLive(
+                self.elevenlabs_key, service, self.spoken, terms, self.no_verbatim)
             session.open()
         else:
             session = groq.GroqSession(self.groq_key, service, self.spoken, self.trim, words)
@@ -864,7 +869,7 @@ class GeminiSpeech(QObject):
             self.elevenlabs_key = data["elevenlabs_key"]
         if data.get("google_key"):
             self.google_key = data["google_key"]
-        if data.get("service") in ("groq", "groq-turbo", "elevenlabs", "elevenlabs-live", "gemini"):
+        if data.get("service") in [service for _, service in SERVICES]:
             self.service = data["service"]
         elif "service" not in data and self.api_key:
             # A config from the original app has only a Gemini key.
